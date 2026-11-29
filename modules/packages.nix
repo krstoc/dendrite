@@ -170,7 +170,6 @@ in
 		gnumake
 		cmake
 		# Version control
-		git
 		subversion
 		# Compilers and interpreters
 		gcc16
@@ -218,4 +217,6 @@ in
 	};
 
 	programs.k3b.enable = true;
+
+	programs.git.enable = true;
 }

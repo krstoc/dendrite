@@ -1,0 +1,86 @@
+{ pkgs, lib, config, ... }:
+
+let
+  cfg = config.dendrite.displayManager;
+in
+{
+  options.dendrite.displayManager = {
+    gdm.enable = lib.mkEnableOption "GNOME Display Manager config";
+
+    ly = {
+      enable = lib.mkEnableOption "Ly display manager config";
+
+      keybindings = lib.mkOption {
+        type = lib.types.listOf (lib.types.enum [ "shutdown" "brightness" ]);
+        default = [ "shutdown" "brightness" ];
+        description = "Which keybindings to define.";
+      };
+    };
+  };
+
+  config = lib.mkMerge [
+    {
+      assertions = [{
+        assertion = !(cfg.gdm.enable && cfg.ly.enable);
+        message = "dendrite.displayManager: Enable either gdm or ly, not both.";
+      }];
+    }
+
+    (lib.mkIf cfg.gdm.enable {
+      services.displayManager.gdm.enable = true;
+    })
+
+    (lib.mkIf cfg.ly.enable {
+      services.displayManager.ly = {
+        enable = true;
+
+        settings = lib.mkMerge [
+          (lib.mapAttrs (_: lib.mkDefault) {
+            # Clock
+            clock = "%c";
+            bigclock = "en";
+            bigclock_12hr = false;
+            bigclock_seconds = false;
+
+            # Login box
+            blank_box = true;
+            hide_borders = false;
+            hide_version_string = false;
+            hide_key_hints = false;
+            input_len = 34;
+            margin_box_h = 2;
+            margin_box_v = 1;
+            text_in_center = false;
+            asterisk = "*";
+            default_input = "login";
+            lang = "en";
+
+            # Behaviour
+            allow_empty_password = true;
+            clear_password = true;
+            numlock = false;
+            save = true;
+            min_refresh_delta = 5;
+            ly_log = "/var/log/ly.log";
+          })
+
+          (lib.mkIf (builtins.elem "shutdown" cfg.ly.keybindings) (lib.mapAttrs (_: lib.mkDefault) {
+            shutdown_key = "F1";
+            restart_key = "F2";
+            sleep_key = "F3";
+            shutdown_cmd = "${config.systemd.package}/bin/systemctl poweroff";
+            restart_cmd = "${config.systemd.package}/bin/systemctl reboot";
+            sleep_cmd = "${config.systemd.package}/bin/systemctl suspend";
+          }))
+
+          (lib.mkIf (builtins.elem "brightness" cfg.ly.keybindings) (lib.mapAttrs (_: lib.mkDefault) {
+            brightness_down_key = "F5";
+            brightness_up_key = "F6";
+            brightness_down_cmd = "${pkgs.brightnessctl}/bin/brightnessctl -q s 10%-";
+            brightness_up_cmd = "${pkgs.brightnessctl}/bin/brightnessctl -q s +10%";
+          }))
+        ];
+      };
+    })
+  ];
+}
