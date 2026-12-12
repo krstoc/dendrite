@@ -1,15 +1,24 @@
-{ inputs, ... }:
+{ inputs, config, lib, ... }:
 
+let
+  cfg = config.dendrite.desktopEnvironment.ewm;
+in
 {
-	imports = [ inputs.ewm.nixosModules.default ];
-	programs.ewm.enable = true;
-	programs.ewm.withSkia = true;
+  imports = [ inputs.ewm.nixosModules.default ];
 
-	systemd.user.services.ewm = {
-		path = [
-			"/run/wrappers"
-			"/etc/profiles/per-user/krstoc"
-			"/run/current-system/sw"
-		];
-	};
+  options.dendrite.desktopEnvironment.ewm.enable =
+		lib.mkEnableOption "Emacs Wayland Manager";
+
+  config = lib.mkIf cfg.enable {
+    programs.ewm = {
+      enable = true;
+      withSkia = true;
+    };
+
+    systemd.user.services.ewm.environment.PATH = lib.mkForce (lib.concatStringsSep ":" [
+      "/run/wrappers/bin"
+      "/etc/profiles/per-user/%u/bin"
+      "/run/current-system/sw/bin"
+    ]);
+  };
 }

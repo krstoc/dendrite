@@ -26,8 +26,6 @@
 		# Disable GeoClue location service.
 		geoclue2.enable = false;
 
-		gvfs.enable = true;
-
 		# Manage disk permissions with udisks2.
 		udisks2.enable = true;
 
@@ -52,8 +50,6 @@
 	systemd.services.NetworkManager.serviceConfig.Restart = "always";
 
 	security.rtkit.enable = true;
-
-	programs.dconf.enable = true;
 
 	fonts = {
     # Install common fonts.
@@ -143,28 +139,5 @@
 	  freeMemThreshold = 5;
 	  freeSwapThreshold = 10;
 	  extraArgs = [ "--avoid" "(^|/)emacs" "--prefer" "(^|/)(firefox|chromium)" ];
-	};
-
-	# Garbage collection
-	programs.nh = {
-    enable = true;
-    clean = {
-      enable = true;
-			# Run every 10 days.
-      dates = "*-*-1/10";
-      extraArgs = "--keep 5 --keep-since 10d";
-    };
-  };
-
-	systemd.timers.nh-clean.timerConfig = {
-		RandomizedDelaySec = "45min";
-		Persistent = true;
-	};
-
-	systemd.services.nh-clean.serviceConfig = {
-		Nice = 19;
-		CPUSchedulingPolicy = "idle";
-		IOSchedulingClass = "idle";
-		IOSchedulingPriority = 7;
 	};
 }
