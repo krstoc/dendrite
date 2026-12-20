@@ -4,13 +4,72 @@ let
 	cfg = config.dendrite;
 {
 	options.dendrite = {
-		drivers.enable = lib.mkEnableOption "sound, printing, and touchpad support";
-		kmscon.enable = lib.mkEnableOption "Kmscon virtual console";
+		drivers.enable = lib.mkEnableOption "sound, printing, and touchpad support and udisks2";
 		fonts.enable = lib.mkEnableOption "font configuration";
-		nix-ld.enable = lib.mkEnableOption "nix-ld with runtime libraries";
 		oomd.enable = lib.mkEnableOption "`systemd-oomd` OOM killer and `earlyoom` daemon";
-		private-mode ...
+		kmscon.enable = lib.mkEnableOption "Kmscon virtual console";
+		nix-ld.enable = lib.mkEnableOption "nix-ld with runtime libraries";
+		disableAutoConnect = lib.mkOption {
+			type = lib.types.bool;
+			default = false;
+			description = "Disable timesyncd and geoclue2";
+		};
 	};
+
+	config = lib.mkMerge [
+		(lib.mkIf cfg.drivers.enable {
+			services = {
+				# Enable touchpad support (enabled default in most desktopManager).
+				libinput.enable = true;
+
+				# Enable CUPS to print documents.
+				printing.enable = true;
+
+				# Enable sound with pipewire.
+				pulseaudio.enable = false;
+				security.rtkit.enable = true;
+				pipewire = {
+					enable = true;
+					alsa.enable = true;
+					alsa.support32Bit = true;
+					pulse.enable = true;
+				};
+
+				# Manage disk permissions with udisks2.
+				udisks2.enable = true;
+			};
+		})
+
+		(lib.mkIf cfg.fonts.enable {
+			fonts = {
+		    # Install common fonts.
+		    enableDefaultPackages = true;
+
+		    # Additional fonts
+		    packages = with pkgs; [
+		      adwaita-fonts
+					noto-fonts
+
+		      # Emoji support
+		      noto-fonts-color-emoji
+
+		      # Programming fonts
+		      nerd-fonts.jetbrains-mono
+		      nerd-fonts.fira-code
+		    ];
+
+		    # Default font preferences
+		    fontconfig.defaultFonts = {
+		      sansSerif = [ "Adwaita Sans" ];
+		      serif = [ "Adwaita Sans" ];
+		      monospace = [ "Adwaita Mono" ];
+		    };
+			};
+		})
+
+
+	];
+
 	services = {
 		# Enable touchpad support (enabled default in most desktopManager).
 		libinput.enable = true;
@@ -28,14 +87,14 @@ let
 			pulse.enable = true;
 		};
 
-		# Disable GeoClue location service.
-		geoclue2.enable = false;
-
 		# Manage disk permissions with udisks2.
 		udisks2.enable = true;
 
+		# Disable GeoClue location service.
+		geoclue2.enable = false;
+
 		# Automatic time synchronization.
-		timesyncd.enable = true;
+		timesyncd.enable = false;
 
 
 		kmscon = {

@@ -1,8 +1,8 @@
 {
   description = "Dendrite";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+	inputs = {
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -19,6 +19,7 @@
     nixosModules.default = { ... }: {
       imports = [
         ./modules
+				./home-modules
         inputs.home-manager.nixosModules.home-manager
         inputs.ewm.nixosModules.default
       ];
