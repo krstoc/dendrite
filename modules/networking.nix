@@ -1,52 +1,20 @@
 { config, pkgs, lib, ... }:
 
 {
-	options.systemConfig.hostName = lib.mkOption {
-    type = lib.types.str;
-    description = "Hostname of this computer.";
-  };
+	options.dendrite.networking.enable = lib.mkEnableOption "networking configuration";
 
-	config = {
-  	networking = {
-  		hostName = config.systemConfig.hostName;
+	config = lib.mkIf config.dendrite.networking.enable {
+		networking = {
+			firewall.enable = true;
 
-  		networkmanager.enable = true;
+			networkmanager.settings = {
+				enable = true;
 
-  		firewall = {
-  			enable = true;
-  		};
-  	};
+				connectivity.enabled = false;
+			};
+		};
 
-  	networking.networkmanager.settings = {
-  		connectivity = {
-  			enabled = false;
-  		};
-  	};
-
-  	programs.localsend = {
-      enable = true;
-      openFirewall = true; # Opens TCP port 53317 for LocalSend
-    };
+		# Restart NetworkManager after exit.
+		systemd.services.NetworkManager.serviceConfig.Restart = "always";
 	};
-
-	# Enable the OpenSSH daemon.
-	# services.openssh = {
-	#   enable = ;
-	# };
-
-	# networking.wireless.enable = true;	# Enables wireless support via wpa_supplicant.
-
-	# Configure network proxy if necessary
-	# networking.proxy.default = "http://user:password@proxy:port/";
-	# networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-	# Some programs need SUID wrappers, can be configured further or are
-	# started in user sessions.
-	# programs.mtr.enable = true;
-
-	# Open ports in the firewall.
-	# networking.firewall.allowedTCPPorts = [ ... ];
-	# networking.firewall.allowedUDPPorts = [ ... ];
-	# Or disable the firewall altogether.
-	# networking.firewall.enable = false;
 }

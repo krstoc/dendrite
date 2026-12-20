@@ -5,7 +5,7 @@ let
 in
 {
 	options.dendrite.nix = {
-		enable = lib.mkEnableOption "Nix configuration";
+		enable = lib.mkEnableOption "Nix package manager configuration, i.e. flakes and garbage collection settings";
 		experimentalFeatures = lib.mkEnableOption "Flakes and Nix command.";
 		garbageCollection = lib.mkEnableOption "Automatic garbage collection via nh.";
 	};

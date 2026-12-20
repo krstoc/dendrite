@@ -1,13 +1,17 @@
-{ pkgs, ... }:
+{ lib, config, pkgs, ... }:
 
+let
+	cfg = config.dendrite;
 {
+	options.dendrite = {
+		drivers.enable = lib.mkEnableOption "sound, printing, and touchpad support";
+		kmscon.enable = lib.mkEnableOption "Kmscon virtual console";
+		fonts.enable = lib.mkEnableOption "font configuration";
+		nix-ld.enable = lib.mkEnableOption "nix-ld with runtime libraries";
+		oomd.enable = lib.mkEnableOption "`systemd-oomd` OOM killer and `earlyoom` daemon";
+		private-mode ...
+	};
 	services = {
-		# Enable the X11 window system.
-		xserver.enable = true;
-
-		# Remove xterm.
-		xserver.excludePackages = [ pkgs.xterm ];
-
 		# Enable touchpad support (enabled default in most desktopManager).
 		libinput.enable = true;
 
@@ -16,6 +20,7 @@
 
 		# Enable sound with pipewire.
 		pulseaudio.enable = false;
+		security.rtkit.enable = true;
 		pipewire = {
 			enable = true;
 			alsa.enable = true;
@@ -46,10 +51,9 @@
 		};
 	};
 
-	# Restart NetworkManager after exit.
-	systemd.services.NetworkManager.serviceConfig.Restart = "always";
 
-	security.rtkit.enable = true;
+
+
 
 	fonts = {
     # Install common fonts.

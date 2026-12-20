@@ -166,18 +166,15 @@ in
 		mesa-demos
 		pciutils
 		efibootmgr
-		# Build tools
+		# Programming
 		gnumake
 		cmake
-		# Version control
+		nodejs
 		subversion
-		# Compilers and interpreters
 		gcc16
 		lua
 		python3
-		# Libraries
 		love
-		nodejs
 		# Web Browsers
 		brave-origin
 		ungoogled-chromium
@@ -188,7 +185,7 @@ in
 		element-desktop
 		itch
 		shortwave
-		# Internet commands
+		# Internet utilities
 		wget
 		curl
 		inetutils
@@ -219,4 +216,9 @@ in
 	programs.k3b.enable = true;
 
 	programs.git.enable = true;
+
+	programs.localsend = {
+    enable = true;
+    openFirewall = true; # Opens TCP port 53317 for LocalSend
+  };
 }
