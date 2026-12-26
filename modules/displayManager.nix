@@ -10,6 +10,8 @@ in
     ly = {
       enable = lib.mkEnableOption "Ly display manager config";
 
+			animation = lib.mkEnableOption "matrix animation in Ly";
+
       keybindings = lib.mkOption {
         type = lib.types.listOf (lib.types.enum [ "shutdown" "brightness" ]);
         default = [ "shutdown" "brightness" ];
@@ -36,6 +38,14 @@ in
 
         settings = lib.mkMerge [
           (lib.mapAttrs (_: lib.mkDefault) {
+						# ── Colors (0xSSRRGGBB, see note below) ────
+				    bg = "0x00000000";
+				    fg = "0x00FFFFFF";
+				    border_fg = "0x00FFFFFF";
+				    error_bg = "0x00000000";
+				    error_fg = "0x01FF0000";
+				    full_color = true;
+
             # Clock
             clock = "%c";
             bigclock = "en";
@@ -63,6 +73,17 @@ in
             min_refresh_delta = 5;
             ly_log = "/var/log/ly.log";
           })
+
+					(lib.mkIf cfg.ly.animation {
+						animation = "matrix";
+						# Run forever
+				    animation_timeout_sec = 0;
+
+						cmatrix_fg = "0x0000FF00";
+				    cmatrix_head_col = "0x01FFFFFF";
+				    cmatrix_min_codepoint = "0x21";
+				    cmatrix_max_codepoint = "0x7B";
+					})
 
           (lib.mkIf (builtins.elem "shutdown" cfg.ly.keybindings) (lib.mapAttrs (_: lib.mkDefault) {
             shutdown_key = "F1";

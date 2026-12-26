@@ -12,7 +12,7 @@ in
 		gnome = {
 			enable = lib.mkEnableOption "GNOME desktop environment";
 
-			extensions = lib.mkEnableOption "Enhancements to GNOME";
+			extensions = lib.mkEnableOption "enhancements to GNOME";
 
 			excludePackages = lib.mkOption {
 				type = lib.types.bool;

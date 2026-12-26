@@ -13,7 +13,56 @@
 		./services.nix
   ];
 
-  config.dendrite = lib.mapAttrsRecursive (_: lib.mkDefault) {
+  dendrite = lib.mapAttrsRecursive (_: lib.mkDefault) {
+		# desktopEnvironment.nix
+		desktopEnvironment = {
+			ewm.enable = false;
+
+			gnome = {
+				enable = true;
+				extensions = true;
+				excludePackages = true;
+				disableAccounts = true;
+				gpaste = true;
+			};
+		};
+
+		# displayManager.nix
+		displayManager = {
+			gdm.enable = true;
+
+			ly = {
+				enable = false;
+				animation = true;
+				keybindings = true;
+			};
+		};
+
+		# etc.nix
+		boot.enable = true;
+
+		# fileManager.nix
+		fileManager = {
+			nautilus = true;
+			terminal = "wezterm";
+		};
+
+		# homeManager.nix
+		homeManager.sharedModules = [
+			../home-modules/theme.nix
+		];
+
+		# networking.nix
+		networking.enable = true;
+
+		# nix.nix
+		nix = {
+			enable = true;
+			experimentalFeatures = true;
+			garbageCollection = true;
+		};
+
+		# packages.nix
 
 		# services.nix
     drivers.enable = true;
