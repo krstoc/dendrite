@@ -34,7 +34,7 @@
 			ly = {
 				enable = false;
 				animation = true;
-				keybindings = true;
+				keybindings = [ "brightness" "shutdown" ];
 			};
 		};
 
