@@ -10,10 +10,10 @@ in
 		oomd.enable = lib.mkEnableOption "`systemd-oomd` OOM killer and `earlyoom` daemon";
 		kmscon.enable = lib.mkEnableOption "Kmscon virtual console";
 		nix-ld.enable = lib.mkEnableOption "nix-ld with runtime libraries";
-		disableTimeSyncAndLocation = lib.mkOption { # might rename disablePhoningHome in the future
+		disableGeoClue = lib.mkOption {
 			type = lib.types.bool;
 			default = false;
-			description = "Disable timesyncd and geoclue2";
+			description = "Disable geoclue2";
 		};
 	};
 
@@ -154,14 +154,8 @@ in
 			};
 		})
 
-		(lib.mkIf cfg.disableTimeSyncAndLocation {
-			services = {
-				# Disable GeoClue location service.
-				geoclue2.enable = false;
-
-				# Automatic time synchronization.
-				timesyncd.enable = false;
-			};
+		(lib.mkIf cfg.disableGeoClue {
+			services.geoclue2.enable = false;
 		})
 	];
 }

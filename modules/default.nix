@@ -43,8 +43,8 @@
 
 		# fileManager.nix
 		fileManager = {
-			nautilus = true;
-			terminal = "wezterm";
+			nautilus.enable = true;
+			nautilus.terminal = "wezterm";
 		};
 
 		# homeManager.nix
@@ -70,6 +70,6 @@
     oomd.enable = true;
     kmscon.enable = true;
     nix-ld.enable = true;
-    disableAutoConnect = false;
+		disableGeoClue = true;
   };
 }
