@@ -37,7 +37,7 @@ in
 
   config = lib.mkMerge [
 		(lib.mkIf cfg.ewm.enable {
-			nixpkgs.overlays = [ (import "${inputs.ewm}/nix/overlay.nix") ];
+			nixpkgs.overlays = [ (import "${dendriteInputs.ewm}/nix/overlay.nix") ];
 
 	    programs.ewm = {
 	      enable = true;
