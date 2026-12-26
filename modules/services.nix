@@ -73,7 +73,7 @@ in
 			# Systemd-oomd - kill processes when under memory pressure
 			systemd.oomd = {
 				enable = true;
-				enableUserSlices = true
+				enableUserSlices = true;
 
 				settings.OOM = {
 					DefaultMemoryPressureLimit = "40%";
