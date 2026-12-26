@@ -38,7 +38,7 @@ in
 
         settings = lib.mkMerge [
           (lib.mapAttrs (_: lib.mkDefault) {
-						# ── Colors (0xSSRRGGBB, see note below) ────
+						# Colors
 				    bg = "0x00000000";
 				    fg = "0x00FFFFFF";
 				    border_fg = "0x00FFFFFF";
@@ -55,8 +55,6 @@ in
             # Login box
             blank_box = true;
             hide_borders = false;
-            hide_version_string = false;
-            hide_key_hints = false;
             input_len = 34;
             margin_box_h = 2;
             margin_box_v = 1;
@@ -69,12 +67,12 @@ in
             allow_empty_password = true;
             clear_password = true;
             numlock = false;
-            save = true;
-            min_refresh_delta = 5;
+            save_file_dir = true;
+            animation_frame_delay = 5;
             ly_log = "/var/log/ly.log";
           })
 
-					(lib.mkIf cfg.ly.animation {
+					(lib.mkIf cfg.ly.animation (lib.mapAttrs (_: lib.mkDefault) {
 						animation = "matrix";
 						# Run forever
 				    animation_timeout_sec = 0;
@@ -83,16 +81,22 @@ in
 				    cmatrix_head_col = "0x01FFFFFF";
 				    cmatrix_min_codepoint = "0x21";
 				    cmatrix_max_codepoint = "0x7B";
-					})
+					}))
 
           (lib.mkIf (builtins.elem "shutdown" cfg.ly.keybindings) (lib.mapAttrs (_: lib.mkDefault) {
             shutdown_key = "F1";
             restart_key = "F2";
-            sleep_key = "F3";
-            shutdown_cmd = "${config.systemd.package}/bin/systemctl poweroff";
-            restart_cmd = "${config.systemd.package}/bin/systemctl reboot";
-            sleep_cmd = "${config.systemd.package}/bin/systemctl suspend";
+            #sleep_key = "F3";
+            #shutdown_cmd = "${config.systemd.package}/bin/systemctl poweroff";
+            #restart_cmd = "${config.systemd.package}/bin/systemctl reboot";
+            #sleep_cmd = "${config.systemd.package}/bin/systemctl suspend";
           }))
+
+					(lib.mkIf (!builtins.elem "shutdown" cfg.ly.keybindings) {
+						shutdown_key = lib.mkDefault "null";
+            restart_key = lib.mkDefault "null";
+            sleep_key = lib.mkDefault "null";
+					})
 
           (lib.mkIf (builtins.elem "brightness" cfg.ly.keybindings) (lib.mapAttrs (_: lib.mkDefault) {
             brightness_down_key = "F5";
@@ -100,6 +104,11 @@ in
             brightness_down_cmd = "${pkgs.brightnessctl}/bin/brightnessctl -q s 10%-";
             brightness_up_cmd = "${pkgs.brightnessctl}/bin/brightnessctl -q s +10%";
           }))
+
+					(lib.mkIf (!builtins.elem "brightness" cfg.ly.keybindings) {
+						brightness_down_key = lib.mkDefault "null";
+					  brightness_up_key = lib.mkDefault "null";
+					})
         ];
       };
     })

@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, ... }:
 
 {
 	options.dendrite.networking.enable = lib.mkEnableOption "networking configuration";
@@ -7,10 +7,10 @@
 		networking = {
 			firewall.enable = true;
 
-			networkmanager.settings = {
+			networkmanager = {
 				enable = true;
 
-				connectivity.enabled = false;
+				settings.connectivity.enabled = false;
 			};
 		};
 

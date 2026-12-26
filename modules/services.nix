@@ -37,7 +37,7 @@ in
 					pulse.enable = true;
 				};
 
-				# Manage disk permissions with udisks2.
+				# Mounting and disk management
 				udisks2.enable = true;
 			};
 		})
@@ -63,7 +63,7 @@ in
 		    # Default font preferences
 		    fontconfig.defaultFonts = {
 		      sansSerif = [ "Adwaita Sans" ];
-		      serif = [ "Adwaita Sans" ];
+		      serif = [ "Noto Serif" ];
 		      monospace = [ "Adwaita Mono" ];
 		    };
 			};
@@ -73,13 +73,15 @@ in
 			# Systemd-oomd - kill processes when under memory pressure
 			systemd.oomd = {
 				enable = true;
-				enableUserSlices = true;
+				enableUserSlices = true
 
 				settings.OOM = {
 					DefaultMemoryPressureLimit = "40%";
 					DefaultMemoryPressureDurationSec = "10s";
 				};
 			};
+
+			systemd.slices."user".sliceConfig.ManagedOOMMemoryPressureLimit = "40%";
 
 			services.earlyoom = {
 				enable = true;
@@ -92,11 +94,11 @@ in
 		(lib.mkIf cfg.kmscon.enable {
 			services.kmscon = {
 	      enable = true;
-				# GPU-accelerated rendering
-	      config.hwaccel = true;
 	      useXkbConfig = true;
 
 	      config = {
+					# GPU-accelerated rendering
+					hwaccel = true;
 					font-name = "Adwaita Mono";
 					font-size = 15;
 				};
@@ -152,7 +154,7 @@ in
 			};
 		})
 
-		(lib.mkIf cfg.disableAutoConnect {
+		(lib.mkIf cfg.disableTimeSyncAndLocation {
 			services = {
 				# Disable GeoClue location service.
 				geoclue2.enable = false;

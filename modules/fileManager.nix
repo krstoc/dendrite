@@ -1,34 +1,31 @@
 { pkgs, lib, config, options, ... }:
 
 let
-	cfg = config.dendrite.fileManager;
+  cfg = config.dendrite.fileManager;
 in
 {
-	options.dendrite.fileManager = {
-		nautilus = {
-			enable = lib.mkEnableOption "GNOME file manager";
+  options.dendrite.fileManager.nautilus = {
+    enable = lib.mkEnableOption "Nautilus, the GNOME file manager";
 
-			terminal = lib.mkOption {
-				type = upstream.terminal.type;
-				default = null;
-				example = "kitty";
-				description = "Terminal emulator to launch from Nautilus's 'Open in Terminal' context menu entry";
-			};
-		};
-	};
+    terminal = lib.mkOption {
+      inherit (options.programs.nautilus-open-any-terminal.terminal) type;
+      default = null;
+      example = "kitty";
+      description = "Terminal emulator for Nautilus's 'Open in Terminal' context menu entry.";
+    };
+  };
 
-	config = lib.mkIf cfg.nautilus.enable (lib.mkMerge [
+  config = lib.mkMerge [
 		(lib.mkIf cfg.nautilus.enable {
 			environment.systemPackages = [ pkgs.nautilus ];
 			programs.dconf.enable = true;
+			# GNOME virtual filesystem for: trash, mounting, and network shares
 			services.gvfs.enable = true;
-		})
 
-		(lib.mkIf (cfg.nautilus.terminal != null) {
-			programs.nautilus-open-any-terminal = {
-        enable = true;
-        terminal = cfg.nautilus.terminal;
-      };
+			programs.nautilus-open-any-terminal = lib.mkIf (cfg.nautilus.terminal != null) {
+				enable = true;
+				terminal = cfg.nautilus.terminal;
+			};
 		})
-	]);
+	];
 }

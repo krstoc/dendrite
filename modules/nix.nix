@@ -5,19 +5,12 @@ let
 in
 {
 	options.dendrite.nix = {
-		enable = lib.mkEnableOption "Nix package manager configuration, i.e. flakes and garbage collection settings";
-		experimentalFeatures = lib.mkEnableOption "Flakes and Nix command.";
-		garbageCollection = lib.mkEnableOption "Automatic garbage collection via nh.";
+		enable = lib.mkEnableOption "Nix package manager configuration, flakes and garbage collection settings";
+		experimentalFeatures = lib.mkEnableOption "flakes and Nix command" // { default = true; };
+		garbageCollection = lib.mkEnableOption "automatic garbage collection via nh" // { default = true; };
 	};
 
-	config = lib.mkMerge [
-		(lib.mkIf cfg.enable {
-			dendrite.nix = {
-				experimentalFeatures = lib.mkDefault true;
-				garbageCollection = lib.mkDefault true;
-			};
-		})
-
+	config = lib.mkIf cfg.enable (lib.mkMerge [
 		(lib.mkIf cfg.garbageCollection {
 			programs.nh = {
 		    enable = true;
@@ -47,5 +40,5 @@ in
 				"flakes"
 			];
 		})
-	];
+	]);
 }

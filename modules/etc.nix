@@ -5,16 +5,18 @@ let
 in
 {
 	options.dendrite = {
-		boot.enable = lib.mkEnableOption "All magic SysRq keys and deletion of /tmp on every boot";
+		boot.enable = lib.mkEnableOption "all magic SysRq keys and deletion of /tmp on every boot";
 	};
 
 	config = lib.mkMerge [
-		(lib.mkIf cfg.boot.enable {
-			# Enable all SysRq key combinations.
-			kernel.sysctl = { "kernel.sysrq" = 1; };
+		(lib.mkIf cfg.boot.enable (lib.mapAttrsRecursive (_: lib.mkDefault) {
+			boot = {
+				# Enable all SysRq key combinations.
+				kernel.sysctl."kernel.sysrq" = 176;
 
-			# Wipe /tmp at every boot.
-			boot.tmp.cleanOnBoot = true;
-		})
-	]
+				# Wipe /tmp at every boot.
+				tmp.cleanOnBoot = true;
+			};
+		}))
+	];
 }

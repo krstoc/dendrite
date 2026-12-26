@@ -1,4 +1,4 @@
-{ config, lib, dendriteInputs, ... }:
+{ config, lib, pkgs, dendriteInputs, ... }:
 
 let
   cfg = config.dendrite.desktopEnvironment;
@@ -16,6 +16,13 @@ in
 				type = lib.types.bool;
 				default = true;
 				description = "Whether to remove unnecessary packages which come preinstalled with GNOME";
+			};
+
+			keepPackages = lib.mkOption {
+				type = lib.types.listOf lib.types.package;
+				default = [ ];
+				example = lib.literalExpression "[ pkgs.gnome-calculator pkgs.gnome-maps ]";
+				description = "Packages to keep even when excludePackages is enabled.";
 			};
 
 			disableAccounts = lib.mkOption {
@@ -42,10 +49,12 @@ in
 	    ]);
 	  })
 
-		(lib.mkIf cfg.gnome.enable {
-			services.desktopManager.gnome.enable = true;
+		(lib.mkIf cfg.gnome.enable (lib.mkMerge [
+			{
+				services.desktopManager.gnome.enable = true;
+			}
 
-			(lib.mkIf cfg.extensions {
+			(lib.mkIf cfg.gnome.extensions {
 				environment.systemPackages = with pkgs.gnomeExtensions; [
 					appindicator
 					quick-settings-audio-panel
@@ -53,11 +62,10 @@ in
 					blur-my-shell
 					just-perfection
 				];
-			});
+			})
 
-			(lib.mkIf cfg.excludePackages {
-				# Disable pre-installed GNOME apps.
-				environment.gnome.excludePackages = with pkgs; [
+			(lib.mkIf cfg.gnome.excludePackages {
+				environment.gnome.excludePackages = lib.subtractLists cfg.gnome.keepPackages (with pkgs; [
 					epiphany
 					decibels
 					showtime
@@ -76,15 +84,16 @@ in
 					gnome-tour
 					gnome-logs
 					gnome-system-monitor
-				];
+		    ]);
 			})
 
-			(lib.mkIf cfg.disableAccounts {
-				# Disable GNOME online accounts integration.
+			(lib.mkIf cfg.gnome.disableAccounts {
 				services.gnome.gnome-online-accounts.enable = false;
-			});
+			})
 
-			(lib.mkIf cfg.gpaste.enable {
+			(lib.mkIf cfg.gnome.gpaste.enable {
+				programs.gpaste.enable = true;
+
 				systemd.user.services."org.gnome.GPaste" = {
 					description = "GPaste daemon";
 
@@ -118,7 +127,7 @@ in
 						ExecStart = "${pkgs.gpaste}/libexec/gpaste/gpaste-preferences --gapplication-service";
 					};
 				};
-			});
-		});
+			})
+		]))
 	];
 }
