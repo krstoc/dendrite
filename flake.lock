@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "ewm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797943940,
+        "narHash": "sha256-YhNIgW2ahiCAj/l6ELsQ6dnyY7CKY2xh7+wzbtRP5lw=",
+        "ref": "master",
+        "rev": "712d0212aca9d2c12a50f1fda7b3e64195e502c9",
+        "revCount": 1306,
+        "type": "git",
+        "url": "https://codeberg.org/ezemtsov/ewm"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "https://codeberg.org/ezemtsov/ewm"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -7,41 +28,26 @@
         ]
       },
       "locked": {
-        "lastModified": 1786356609,
-        "narHash": "sha256-ou8fYz5w9yhXC8YbvvExybFIa19MyW5G/8dEPqa90hM=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c30c7955cec30d664a9baced6bc0112e263d4647",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "nixos-partitions": {
-      "locked": {
-        "lastModified": 1794793389,
-        "narHash": "sha256-WopvGINJ8P/+IqFw/Kn7BU5w5OOFPLo0ryYwLm+olr8=",
-        "owner": "krstoc",
-        "repo": "nixos-partitions",
-        "rev": "a9b8bd4afcb37e074a0aa0618f3363eeb6d4b317",
-        "type": "github"
-      },
-      "original": {
-        "owner": "krstoc",
-        "repo": "nixos-partitions",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1786106723,
-        "narHash": "sha256-zDSUbpoeo/9ZmD2+wXnzxoo1+uhL8vxc0b8yuYMKYq0=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f13ff45afd1bb73e640eaa08a7066dbed07e3238",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
@@ -53,8 +59,8 @@
     },
     "root": {
       "inputs": {
+        "ewm": "ewm",
         "home-manager": "home-manager",
-        "nixos-partitions": "nixos-partitions",
         "nixpkgs": "nixpkgs"
       }
     }

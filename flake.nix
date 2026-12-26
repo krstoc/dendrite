@@ -10,13 +10,12 @@
     };
 
     ewm = {
-      url = "https://codeberg.org/ezemtsov/ewm/archive/master.tar.gz";
+      url = "git+https://codeberg.org/ezemtsov/ewm?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs = inputs@{ self, nixpkgs, ... }: {
-
     nixosModules.default = { ... }: {
 			_module.args.dendriteInputs = inputs;
 
