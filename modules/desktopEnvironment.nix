@@ -39,7 +39,8 @@ in
 		(lib.mkIf cfg.ewm.enable {
 	    programs.ewm = {
 	      enable = true;
-	      withSkia = true;
+
+				emacsPackage = pkgs.emacs31-pwayl.pkgs.withPackages (_: [ config.programs.ewm.package ]);
 	    };
 
 	    systemd.user.services.ewm.environment.PATH = lib.mkForce (lib.concatStringsSep ":" [
