@@ -23,7 +23,7 @@
 				extensions = true;
 				excludePackages = true;
 				disableAccounts = true;
-				gpaste = true;
+				gpaste.enable = true;
 			};
 		};
 
