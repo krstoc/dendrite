@@ -1,11 +1,9 @@
-{ inputs, config, lib, ... }:
+{ config, lib, dendriteInputs, ... }:
 
 let
   cfg = config.dendrite.desktopEnvironment;
 in
 {
-  imports = [ inputs.ewm.nixosModules.default ];
-
   options.dendrite.desktopEnvironment = {
 		ewm.enable = lib.mkEnableOption "Emacs Wayland Manager";
 

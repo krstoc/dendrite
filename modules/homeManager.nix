@@ -1,11 +1,9 @@
-{ config, lib, inputs, ... }:
+{ config, lib, dendriteInputs, ... }:
 
 let
   cfg = config.dendrite.homeManager;
 in
 {
-  imports = [ inputs.home-manager.nixosModules.home-manager ];
-
   options.dendrite.homeManager = {
     sharedModules = lib.mkOption {
       type = lib.types.listOf lib.types.deferredModule;

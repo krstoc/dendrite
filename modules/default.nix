@@ -49,7 +49,7 @@
 
 		# homeManager.nix
 		homeManager.sharedModules = [
-			../home-modules/theme.nix
+			../home-modules
 		];
 
 		# networking.nix

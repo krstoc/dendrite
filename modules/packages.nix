@@ -170,6 +170,7 @@ in
 		gnumake
 		cmake
 		nodejs
+		nwjs
 		subversion
 		gcc16
 		lua
