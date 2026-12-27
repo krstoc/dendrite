@@ -70,19 +70,6 @@ in
 		})
 
 		(lib.mkIf cfg.oomd.enable {
-			# Systemd-oomd - kill processes when under memory pressure
-			systemd.oomd = {
-				enable = true;
-				enableUserSlices = true;
-
-				settings.OOM = {
-					DefaultMemoryPressureLimit = "40%";
-					DefaultMemoryPressureDurationSec = "10s";
-				};
-			};
-
-			systemd.slices."user".sliceConfig.ManagedOOMMemoryPressureLimit = "40%";
-
 			services.earlyoom = {
 				enable = true;
 				freeMemThreshold = 5;
