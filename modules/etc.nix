@@ -9,7 +9,7 @@ in
 	};
 
 	config = lib.mkMerge [
-		(lib.mkIf cfg.boot.enable (lib.mapAttrsRecursive (_: lib.mkDefault) {
+		(lib.mkIf cfg.bootSettings.enable (lib.mapAttrsRecursive (_: lib.mkDefault) {
 			boot = {
 				# Enable all SysRq key combinations.
 				kernel.sysctl."kernel.sysrq" = 176;
