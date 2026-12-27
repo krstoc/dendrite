@@ -1,7 +1,7 @@
 { lib, config, pkgs, ... }:
 
 {
-	options.dendrite.cursor.enable = lib.mkEnableOption "Whether to enable Bibata Modern Ice cursor.";
+	options.dendrite.cursor.enable = lib.mkEnableOption "Bibata Modern Ice cursor";
 
 	config = lib.mkIf config.dendrite.cursor.enable {
 		home = {

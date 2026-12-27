@@ -53,10 +53,6 @@
 			../home-modules
 		];
 
-		cursor.enable = true;
-		tealdeer.enable = true;
-		chess-tui.enable = false;
-
 		# networking.nix
 		networking.enable = true;
 

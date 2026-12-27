@@ -70,7 +70,6 @@ let
 		qalculate-gtk
 		# Games
 		nbsdgames
-		tuxpaint
 		gnome-mines
 		aisleriot
 		# Fastfetch
@@ -86,7 +85,6 @@ let
 		# System monitoring
 		resources
 		btop
-		htop
 		# AppImage
 		appimage-run
 		gearlever
