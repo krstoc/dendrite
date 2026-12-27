@@ -73,8 +73,8 @@
     kmscon.enable = true;
     nix-ld.enable = true;
 		disableGeoClue = true;
-
-		# Extra settings
-		hardware.graphics.enable32Bit = lib.mkDefault true;
   };
+
+	# Extra settings
+	hardware.graphics.enable32Bit = lib.mkDefault true;
 }
