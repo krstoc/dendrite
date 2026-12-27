@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797943940,
-        "narHash": "sha256-YhNIgW2ahiCAj/l6ELsQ6dnyY7CKY2xh7+wzbtRP5lw=",
+        "lastModified": 1798314765,
+        "narHash": "sha256-89LKinYODmnqlpkmywOxO4mjEmt9N6OClEo0nhxFTk8=",
         "ref": "master",
-        "rev": "712d0212aca9d2c12a50f1fda7b3e64195e502c9",
-        "revCount": 1306,
+        "rev": "94ef264de7ed6c2b3f2511da65de8be4dc5be741",
+        "revCount": 1310,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/ewm"
       },
@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798249372,
-        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+        "lastModified": 1798366254,
+        "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+        "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
         "type": "github"
       },
       "original": {
@@ -43,11 +43,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -61,7 +61,24 @@
       "inputs": {
         "ewm": "ewm",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "tldr-pages": "tldr-pages"
+      }
+    },
+    "tldr-pages": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798404057,
+        "narHash": "sha256-CG8y67A57qj+46/IoES0HJaf0e0drQwxlHQ7qLMgdnY=",
+        "owner": "tldr-pages",
+        "repo": "tldr",
+        "rev": "b63b9095df36c9087e6f48bf862ffb566d1c8df1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tldr-pages",
+        "repo": "tldr",
+        "type": "github"
       }
     }
   },

@@ -13,6 +13,11 @@
       url = "git+https://codeberg.org/ezemtsov/ewm?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+		tldr-pages = {
+			url = "github:tldr-pages/tldr";
+			flake = false;
+		};
   };
 
   outputs = inputs@{ self, nixpkgs, ... }: {

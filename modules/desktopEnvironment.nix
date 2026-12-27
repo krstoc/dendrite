@@ -12,23 +12,23 @@ in
 
 			extensions = lib.mkEnableOption "enhancements to GNOME";
 
-			excludePackages = lib.mkOption {
+			excludeDefaultApps = lib.mkOption {
 				type = lib.types.bool;
 				default = true;
-				description = "Whether to remove unnecessary packages which come preinstalled with GNOME";
+				description = "Whether to remove some unnecessary packages which come preinstalled with GNOME.";
 			};
 
-			keepPackages = lib.mkOption {
+			keepDefaultApps = lib.mkOption {
 				type = lib.types.listOf lib.types.package;
 				default = [ ];
 				example = lib.literalExpression "[ pkgs.gnome-calculator pkgs.gnome-maps ]";
-				description = "Packages to keep even when excludePackages is enabled.";
+				description = "Packages to keep even when `dendrite.desktopEnvironment.gnome.excludeDefaultApps` is true.";
 			};
 
 			disableAccounts = lib.mkOption {
 				type = lib.types.bool;
 				default = true;
-				description = "Disable online accounts feature";
+				description = "Disable online accounts feature.";
 			};
 
 			gpaste.enable = lib.mkEnableOption "GPaste clipboard tracker";
@@ -67,8 +67,8 @@ in
 				];
 			})
 
-			(lib.mkIf cfg.gnome.excludePackages {
-				environment.gnome.excludePackages = lib.subtractLists cfg.gnome.keepPackages (with pkgs; [
+			(lib.mkIf cfg.gnome.excludeDefaultApps {
+				environment.gnome.excludePackages = lib.subtractLists cfg.gnome.keepDefaultApps (with pkgs; [
 					epiphany
 					decibels
 					showtime
@@ -87,6 +87,8 @@ in
 					gnome-tour
 					gnome-logs
 					gnome-system-monitor
+					baobab
+					geary
 		    ]);
 			})
 

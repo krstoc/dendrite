@@ -5,16 +5,16 @@ let
 in
 {
   options.dendrite.homeManager = {
-    sharedModules = lib.mkOption {
-      type = lib.types.listOf lib.types.deferredModule;
-      default = [];
-      description = "Home Manager modules shared by all users.";
+		users = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Users that get a Home Manager configuration.";
     };
 
-    users = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-      description = "Users that get a Home Manager configuration.";
+    sharedModules = lib.mkOption {
+      type = lib.types.listOf lib.types.deferredModule;
+      default = [ ];
+      description = "Home Manager modules shared by all users.";
     };
   };
 

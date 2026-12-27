@@ -7,11 +7,6 @@ in
 	options.dendrite.nix = {
 		experimentalFeatures.enable = lib.mkEnableOption "flakes and Nix command";
 		garbageCollection.enable = lib.mkEnableOption "automatic garbage collection via nh";
-		buildSettings.enable = lib.mkOption {
-			type = lib.types.bool;
-			default = false;
-			description = "Whether to set maximum number of cores used and derivations which can be built at once.";
-		};
 	};
 
 	config = lib.mkMerge [
@@ -43,15 +38,6 @@ in
 				"nix-command"
 				"flakes"
 			];
-		})
-
-		(lib.mkIf cfg.buildSettings.enable {
-			nix.settings = {
-				# Derivations built at once
-				max-jobs = lib.mkDefault 2;
-				# Cores offered to each build
-				cores = lib.mkDefault 2;
-			};
 		})
 	];
 }

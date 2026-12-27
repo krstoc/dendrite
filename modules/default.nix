@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -19,8 +19,8 @@
 			gnome = {
 				enable = true;
 				extensions = true;
-				excludePackages = true;
-				keepPackages = [ ];
+				excludeDefaultApps = true;
+				keepDefaultApps = [ ];
 				disableAccounts = true;
 				gpaste.enable = true;
 			};
@@ -53,6 +53,10 @@
 			../home-modules
 		];
 
+		cursor.enable = true;
+		tealdeer.enable = true;
+		chess-tui.enable = false;
+
 		# networking.nix
 		networking.enable = true;
 
@@ -60,10 +64,11 @@
 		nix = {
 			experimentalFeatures.enable = true;
 			garbageCollection.enable = true;
-			buildSettings.enable = true;
 		};
 
 		# packages.nix
+		packages.enable = true;
+		packages.exclude = with pkgs; [ ];
 
 		# services.nix
     drivers.enable = true;
@@ -72,5 +77,8 @@
     kmscon.enable = true;
     nix-ld.enable = true;
 		disableGeoClue = true;
+
+		# Extra settings
+		hardware.graphics.enable32Bit = lib.mkDefault true;
   };
 }
