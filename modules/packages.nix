@@ -52,7 +52,7 @@ in
 		flameshot
 		# Video
 		vlc
-		handbrake
+		#handbrake broken in nixpkgs
 		kdePackages.kdenlive
 		losslesscut
 		# Recording
@@ -131,7 +131,7 @@ in
 		# Muuuuu
 		cowsay
 		# Emulators
-		nestopia-ue
+		nestopia
 		bsnes-hd
 		mupen64plus
 		dolphin-emu
