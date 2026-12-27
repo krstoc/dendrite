@@ -16,15 +16,16 @@
   dendrite = lib.mapAttrsRecursive (_: lib.mkDefault) {
 		# desktopEnvironment.nix
 		desktopEnvironment = {
-			ewm.enable = false;
-
 			gnome = {
 				enable = true;
 				extensions = true;
 				excludePackages = true;
+				keepPackages = [ ];
 				disableAccounts = true;
 				gpaste.enable = true;
 			};
+
+			ewm.enable = false;
 		};
 
 		# displayManager.nix
@@ -33,13 +34,13 @@
 
 			ly = {
 				enable = false;
-				animation = true;
+				animation.enable = true;
 				keybindings = [ "brightness" "shutdown" ];
 			};
 		};
 
 		# etc.nix
-		boot.enable = true;
+		bootSettings.enable = true;
 
 		# fileManager.nix
 		fileManager = {
@@ -57,9 +58,9 @@
 
 		# nix.nix
 		nix = {
-			enable = true;
-			experimentalFeatures = true;
-			garbageCollection = true;
+			experimentalFeatures.enable = true;
+			garbageCollection.enable = true;
+			buildSettings.enable = true;
 		};
 
 		# packages.nix

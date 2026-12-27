@@ -5,7 +5,7 @@ let
 in
 {
 	options.dendrite = {
-		boot.enable = lib.mkEnableOption "all magic SysRq keys and deletion of /tmp on every boot";
+		bootSettings.enable = lib.mkEnableOption "all magic SysRq keys and deletion of /tmp on every boot";
 	};
 
 	config = lib.mkMerge [

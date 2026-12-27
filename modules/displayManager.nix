@@ -10,7 +10,7 @@ in
     ly = {
       enable = lib.mkEnableOption "Ly display manager config";
 
-			animation = lib.mkEnableOption "matrix animation in Ly";
+			animation.enable = lib.mkEnableOption "matrix animation in Ly";
 
       keybindings = lib.mkOption {
         type = lib.types.listOf (lib.types.enum [ "shutdown" "brightness" ]);
@@ -72,7 +72,7 @@ in
             ly_log = "/var/log/ly.log";
           })
 
-					(lib.mkIf cfg.ly.animation (lib.mapAttrs (_: lib.mkDefault) {
+					(lib.mkIf cfg.ly.animation.enable (lib.mapAttrs (_: lib.mkDefault) {
 						animation = "matrix";
 						# Run forever
 				    animation_timeout_sec = 0;

@@ -13,7 +13,7 @@ in
 		disableGeoClue = lib.mkOption {
 			type = lib.types.bool;
 			default = false;
-			description = "Disable geoclue2";
+			description = "Disable GeoClue2.";
 		};
 	};
 
@@ -74,6 +74,8 @@ in
 				enable = true;
 				freeMemThreshold = 5;
 				freeSwapThreshold = 10;
+				freeMemKillThreshold = 2;
+			  freeSwapKillThreshold = 5;
 				extraArgs = [ "--avoid" "^\\.?emacs" "--prefer" "^(\\.?firefox|\\.?chromium|Isolated Web Co|Web Content)" ];
 			};
 		})
