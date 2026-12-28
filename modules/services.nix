@@ -90,6 +90,7 @@ in
 					hwaccel = true;
 					font-name = "Adwaita Mono";
 					font-size = 16;
+					font-dpi = 192;
 				};
 			};
 		})

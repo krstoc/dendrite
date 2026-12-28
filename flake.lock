@@ -68,11 +68,11 @@
     "tldr-pages": {
       "flake": false,
       "locked": {
-        "lastModified": 1798404057,
-        "narHash": "sha256-CG8y67A57qj+46/IoES0HJaf0e0drQwxlHQ7qLMgdnY=",
+        "lastModified": 1798461763,
+        "narHash": "sha256-tDVK9U7PtjRwF5e5NrVnhayowVBDrJqndzDJdAwOqoc=",
         "owner": "tldr-pages",
         "repo": "tldr",
-        "rev": "b63b9095df36c9087e6f48bf862ffb566d1c8df1",
+        "rev": "a1ee2fd1a2f3e68a99a0aa20444f57f0c4c0a054",
         "type": "github"
       },
       "original": {
