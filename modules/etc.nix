@@ -42,7 +42,7 @@ in
 			};
 		})
 
-		(lib.mkIf cfg.fixownership {
+		(lib.mkIf cfg.fixOwnership {
 			system.activationScripts.fixOwnership = ''
 			  chown root:root / /srv /bin /usr /etc /var /root
 			  chmod 755 / /srv /bin /usr /etc /var
