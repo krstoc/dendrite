@@ -10,6 +10,8 @@
 		./nix.nix
 		./packages.nix
 		./services.nix
+
+		./tempFixes.nix
   ];
 
   dendrite = lib.mapAttrsRecursive (_: lib.mkDefault) {

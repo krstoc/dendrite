@@ -91,9 +91,10 @@ let
 		# Utilities
 		gnome-characters
 		gnome-font-viewer
-		wl-clipboard
-		brightnessctl
 		pciutils
+		brightnessctl
+		xwayland-satellite
+		wl-clipboard
 		# Documentation
 		wikiman-fixed
 		# Internet utilities

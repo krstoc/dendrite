@@ -44,6 +44,9 @@ in
 				emacsPackage = pkgs.emacs31-pwayl.pkgs.withPackages (_: [ config.programs.ewm.package ]);
 	    };
 
+			# Fixes cursor display error.
+			environment.sessionVariables.SMITHAY_USE_LEGACY = "1";
+
 	    systemd.user.services.ewm.environment.PATH = lib.mkForce (lib.concatStringsSep ":" [
 	      "/run/wrappers/bin"
 	      "/etc/profiles/per-user/%u/bin"
