@@ -72,10 +72,10 @@ in
 		(lib.mkIf cfg.oomd.enable {
 			services.earlyoom = {
 				enable = true;
-				freeMemThreshold = 5;
-				freeSwapThreshold = 10;
-				freeMemKillThreshold = 2;
-			  freeSwapKillThreshold = 5;
+				freeMemThreshold = 2;
+				freeSwapThreshold = 5;
+				freeMemKillThreshold = 1;
+			  freeSwapKillThreshold = 1;
 				extraArgs = [ "--avoid" "^\\.?emacs" "--prefer" "^(\\.?firefox|\\.?chromium|Isolated Web Co|Web Content)" ];
 			};
 		})
