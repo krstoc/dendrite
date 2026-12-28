@@ -10,7 +10,7 @@
     };
 
     ewm = {
-      url = "git+https://codeberg.org/ezemtsov/ewm?ref=master&rev=d9f0d526e968567af1eb46e9f9b9b881cb0f8fef";
+      url = "git+https://codeberg.org/ezemtsov/ewm?ref=master&rev=cd3c991ff7cd162594358243b41a9c5bbb459745";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

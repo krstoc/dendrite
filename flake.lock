@@ -7,17 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795183140,
-        "narHash": "sha256-t2aLOy3uQ10yVVrZGpmgajEc71+fttsi3Yaw59NPczM=",
+        "lastModified": 1792745147,
+        "narHash": "sha256-zgZ01k3u/B//P2NVFkywTX1UqHasXN0OQGm8bUKKKJY=",
         "ref": "master",
-        "rev": "d9f0d526e968567af1eb46e9f9b9b881cb0f8fef",
-        "revCount": 1261,
+        "rev": "cd3c991ff7cd162594358243b41a9c5bbb459745",
+        "revCount": 1161,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/ewm"
       },
       "original": {
         "ref": "master",
-        "rev": "d9f0d526e968567af1eb46e9f9b9b881cb0f8fef",
+        "rev": "cd3c991ff7cd162594358243b41a9c5bbb459745",
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/ewm"
       }
@@ -69,11 +69,11 @@
     "tldr-pages": {
       "flake": false,
       "locked": {
-        "lastModified": 1798473441,
-        "narHash": "sha256-pg7RmUdm7KbhjbgfAhQqk1vpYMyOpc1HJDPwBtAB7K4=",
+        "lastModified": 1798487018,
+        "narHash": "sha256-jlQuCZYXK/R6Gu1TPwVOlmiUtORj0IczhGT2J8N/z+g=",
         "owner": "tldr-pages",
         "repo": "tldr",
-        "rev": "d45a9a9ab7ea07a1c97d49eb82943cc0368deadd",
+        "rev": "223a07083169fdf6f259b92f67f946c2988681ee",
         "type": "github"
       },
       "original": {
