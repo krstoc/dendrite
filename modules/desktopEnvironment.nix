@@ -37,12 +37,12 @@ in
 
   config = lib.mkMerge [
 		(lib.mkIf cfg.ewm.enable {
-			#nixpkgs.overlays = [ (import "${dendriteInputs.ewm}/nix/overlay.nix") ];
+			nixpkgs.overlays = [ (import "${dendriteInputs.ewm}/nix/overlay.nix") ];
 
 	    programs.ewm = {
 	      enable = true;
 				withSkia = true;
-				#emacsPackage = pkgs.emacs31-pwayl.pkgs.withPackages (_: [ config.programs.ewm.package ]);
+				emacsPackage = pkgs.emacs31-pwayl.pkgs.withPackages (_: [ config.programs.ewm.package ]);
 	    };
 
 	    systemd.user.services.ewm.environment.PATH = lib.mkForce (lib.concatStringsSep ":" [
