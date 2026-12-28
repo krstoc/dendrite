@@ -7,16 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798314765,
-        "narHash": "sha256-89LKinYODmnqlpkmywOxO4mjEmt9N6OClEo0nhxFTk8=",
+        "lastModified": 1795183140,
+        "narHash": "sha256-t2aLOy3uQ10yVVrZGpmgajEc71+fttsi3Yaw59NPczM=",
         "ref": "master",
-        "rev": "94ef264de7ed6c2b3f2511da65de8be4dc5be741",
-        "revCount": 1310,
+        "rev": "d9f0d526e968567af1eb46e9f9b9b881cb0f8fef",
+        "revCount": 1261,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/ewm"
       },
       "original": {
         "ref": "master",
+        "rev": "d9f0d526e968567af1eb46e9f9b9b881cb0f8fef",
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/ewm"
       }
