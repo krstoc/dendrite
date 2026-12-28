@@ -41,6 +41,7 @@
 		# etc.nix
 		bootSettings.enable = true;
 		removeCitationNotice = true;
+		enableX = false;
 
 		# fileManager.nix
 		fileManager = {

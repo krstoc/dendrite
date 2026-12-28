@@ -11,6 +11,7 @@ in
 			default = false;
 			description = "Whether to remove citation notice when using GNU Parallel.";
 		};
+		enableX = lib.mkEnableOption "X server and remove Xterm";
 	};
 
 	config = lib.mkMerge [
@@ -26,6 +27,14 @@ in
 
 		(lib.mkIf cfg.removeCitationNotice {
      	environment.etc."xdg/parallel/will-cite".text = "";
+		})
+
+		(lib.mkIf cfg.enableX {
+			services.xserver = {
+				enable = true;
+				excludePackages = [ pkgs.xterm ];
+				desktopManager.xterm.enable = false;
+			};
 		})
 	];
 }
