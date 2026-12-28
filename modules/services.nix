@@ -89,7 +89,7 @@ in
 					# GPU-accelerated rendering
 					hwaccel = true;
 					font-name = "Adwaita Mono";
-					font-size = 28;
+					font-size = 20;
 				};
 			};
 		})
