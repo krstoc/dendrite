@@ -12,6 +12,11 @@ in
 			description = "Whether to remove citation notice when using GNU Parallel.";
 		};
 		enableX = lib.mkEnableOption "X server and remove Xterm";
+		fixOwnership = lib.mkOption {
+			type = lib.types.bool;
+			default = false;
+			description = "Whether to set ownership of `/`, `/bin`, `/usr`, `/etc`, `/var`, `/srv`, and `/root` to `root:root`. And change permissions to `755`, except for `/root`, which is set to `700`.";
+		};
 	};
 
 	config = lib.mkMerge [
@@ -35,6 +40,14 @@ in
 				excludePackages = [ pkgs.xterm ];
 				desktopManager.xterm.enable = false;
 			};
+		})
+
+		(lib.mkIf cfg.fixownership {
+			system.activationScripts.fixOwnership = ''
+			  chown root:root / /srv /bin /usr /etc /var /root
+			  chmod 755 / /srv /bin /usr /etc /var
+			  chmod 700 /root
+			'';
 		})
 	];
 }
