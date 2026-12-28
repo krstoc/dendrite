@@ -34,8 +34,8 @@
         inputs.home-manager.nixosModules.home-manager
         inputs.ewm.nixosModules.default
       ];
-    };
 
-		home-manager.sharedModules = [ self.homeModules.default ];
+			home-manager.sharedModules = [ self.homeModules.default ];
+    };
   };
 }
