@@ -80,7 +80,6 @@ in
 					gnome-music
 					gnome-connections
 					gnome-calculator
-					gnome-screenshot
 					gnome-weather
 					gnome-calendar
 					gnome-text-editor
