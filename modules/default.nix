@@ -6,7 +6,6 @@
 		./displayManager.nix
 		./etc.nix
 		./fileManager.nix
-		./homeManager.nix
 		./networking.nix
 		./nix.nix
 		./packages.nix
