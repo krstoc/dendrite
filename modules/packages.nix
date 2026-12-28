@@ -131,7 +131,4 @@ in
 			};
 		};
 	};
-
-	# Remove GNU Parallel citation notice.
-	environment.etc."xdg/parallel/will-cite".text = "";
 }

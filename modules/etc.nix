@@ -6,6 +6,11 @@ in
 {
 	options.dendrite = {
 		bootSettings.enable = lib.mkEnableOption "all magic SysRq keys and deletion of /tmp on every boot";
+		removeCitationNotice = lib.mkOption {
+			type = lib.types.bool;
+			default = false;
+			description = "Whether to remove citation notice when using GNU Parallel.";
+		};
 	};
 
 	config = lib.mkMerge [
@@ -18,5 +23,9 @@ in
 				tmp.cleanOnBoot = true;
 			};
 		}))
+
+		(lib.mkIf cfg.removeCitationNotice {
+     	environment.etc."xdg/parallel/will-cite".text = "";
+		})
 	];
 }
