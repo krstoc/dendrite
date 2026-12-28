@@ -17,7 +17,7 @@ in
 		      enable = true;
 					# Day 1, 11, 21, 31 of each month
 		      dates = "*-*-1/10";
-		      extraArgs = "--keep 5 --keep-since 10d";
+		      extraArgs = "--keep 15 --keep-since 10d";
 		    };
 		  };
 
