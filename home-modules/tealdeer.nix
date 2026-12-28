@@ -1,7 +1,7 @@
 { config, lib, pkgs, dendriteInputs, ... }:
 
 {
-	options.dendrite.tealdeer = lib.mkEnableOption "Tealdeer - implementation of tldr in Rust";
+	options.dendrite.tealdeer.enable = lib.mkEnableOption "Tealdeer - implementation of tldr in Rust";
 
 	config = lib.mkIf config.dendrite.tealdeer.enable {
 		programs.tealdeer = {
