@@ -41,7 +41,6 @@ in
 
 	    programs.ewm = {
 	      enable = true;
-				withSkia = true;
 				emacsPackage = pkgs.emacs31-pwayl.pkgs.withPackages (_: [ config.programs.ewm.package ]);
 	    };
 
