@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, config, pkgs, ... }:
 
 {
 	options.dendrite.chess-tui.enable = lib.mkEnableOption "Chess TUI program with configured engine.";
