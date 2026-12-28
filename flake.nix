@@ -21,6 +21,11 @@
   };
 
   outputs = inputs@{ self, nixpkgs, ... }: {
+		homeModules.default = { ... }: {
+			_module.args.dendriteInputs = inputs;
+			imports = [ ./home-modules ];
+		};
+
     nixosModules.default = { ... }: {
 			_module.args.dendriteInputs = inputs;
 

@@ -48,11 +48,6 @@
 			nautilus.terminal = "wezterm";
 		};
 
-		# homeManager.nix
-		homeManager.sharedModules = [
-			../home-modules
-		];
-
 		# networking.nix
 		networking.enable = true;
 

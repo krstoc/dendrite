@@ -15,7 +15,7 @@
 	      if [ ! -d "$pages/pages.en" ]; then
 	        run mkdir -p "$pages"
 	        run cp -r --no-preserve=mode,timestamps \
-	          ${inputs.tldr-pages}/pages "$pages/pages.en"
+	          ${dendriteInputs.tldr-pages}/pages "$pages/pages.en"
 	      fi
 	    '';
 	};
